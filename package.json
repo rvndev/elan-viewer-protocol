@@ -1,0 +1,53 @@
+{
+  "name": "elan-viewer-protocol",
+  "version": "0.1.0",
+  "description": "Protocol documentation, Wireshark dissector, and TypeScript/Python reference toolkit for the Core Brands / ELAN Viewer protocol (TCP 2198, UDP 444) observed on SpeakerCraft MRA-664.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "elan-viewer": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "tools/elan_viewer.lua",
+    "tools/probe.py",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "cli": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "elan",
+    "speakercraft",
+    "mra-664",
+    "niles",
+    "mrc-6430",
+    "screenlogic",
+    "homelogic",
+    "protocol",
+    "reverse-engineering",
+    "multiroom-audio"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

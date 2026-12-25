@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local environment & captures (never commit network captures or site configs)
+.env
+.env.*
+*.pcap
+*.pcapng
+*.jsonl
+*.har
+.scratch/
+tmp/
+
+# OS / editor / bytecode
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

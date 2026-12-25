@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dev dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run tests
+        run: npm test
+
+      - name: Syntax-check Python probe
+        run: python3 -m py_compile tools/probe.py
+
+      - name: Syntax-check Wireshark Lua dissector
+        run: |
+          if command -v luac >/dev/null 2>&1; then
+            luac -p tools/elan_viewer.lua
+          else
+            sudo apt-get update -qq && sudo apt-get install -y -qq lua5.4 && luac -p tools/elan_viewer.lua
+          fi
