@@ -179,7 +179,7 @@ function payloadLengthForType(
 }
 
 /**
- * Recursively parses a *924e (0x4e92) UI tree frame payload.
+ * Recursively parses a 0x4e92 (UI_TREE) frame payload.
  */
 export function parseUiTreePayload(
   payload: Uint8Array,
@@ -269,7 +269,7 @@ export interface LabelUpdate {
 }
 
 /**
- * Parses a *954e (0x4e95) text label or icon sprite update frame.
+ * Parses a 0x4e95 (LABEL_OR_ICON_UPDATE) text label or icon sprite update frame.
  */
 export function parseLabelUpdatePayload(
   payload: Uint8Array,
@@ -338,7 +338,7 @@ export interface ZoneCardSummary {
 }
 
 /**
- * Tracks the live session-scoped UI tree built from *4e92 / *4e95 frames.
+ * Tracks the live session-scoped UI tree built from 0x4e92 / 0x4e95 frames.
  */
 export class UiState {
   readonly nodes = new Map<number, UiNode>();

@@ -22,7 +22,7 @@ A normal tap sends two frames:
 > [!WARNING]
 > **Do not send back-to-back taps on different controls without pausing.** On tested firmware (`1.4 Build 527.0`), firing two distinct `0x4ee9` tap pairs synchronously (e.g. selecting a source and immediately tapping mute with zero delay) can restart the viewer daemon (`ECONNREFUSED` for ~25 seconds before automatic recovery).
 
-Afterward, the controller pushes any resulting UI tree replacements (`*4e92`), text updates (`*4e95`), bounds/scroll animations (`*4e96`/`*4e97` — e.g. sliding the `<ZONE> OFF` / `ALL ZONES OFF` drawer into `x=0`), or fade/state changes (`*4e98`, e.g. alpha `0xff` over `500 ms`).
+Afterward, the controller pushes any resulting UI tree replacements (`0x4e92`), text updates (`0x4e95`), bounds/scroll animations (`0x4e96`/`0x4e97` — e.g. sliding the `<ZONE> OFF` / `ALL ZONES OFF` drawer into `x=0`), or fade/state changes (`0x4e98`, e.g. alpha `0xff` over `500 ms`).
 
 ## Drag / Swipe Event (`0x4eec`)
 
@@ -67,7 +67,7 @@ When a confirmation dialog is triggered (e.g., replacing an active queue), the c
 
 Because every 32-bit object handle is **allocated dynamically per TCP session**, never hardcode handle integers. Instead:
 
-1. Maintain an in-memory map `nodes: Map<number, UiNode>` updated by every `*4e92` (create/replace) and `*4e95` (label/icon update) frame.
+1. Maintain an in-memory map `nodes: Map<number, UiNode>` updated by every `0x4e92` (create/replace) and `0x4e95` (label/icon update) frame.
 2. Locate controls semantically:
    * **Zone overview (`Main Menu`):** Find the `scroll_grid` (`0x05`) node; each direct child container represents one zone card containing:
      * zone name label (`0x06`, e.g. `"Zone 1"`, `"Living Room"`)

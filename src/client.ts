@@ -189,7 +189,7 @@ export class ViewerClient {
     return { sessionToken: this.sessionToken };
   }
 
-  /** Allows trailing UI tree frames (*4e92 / *4e95) to settle after ready or a tap. */
+  /** Allows trailing UI tree frames (0x4e92 / 0x4e95) to settle after ready or a tap. */
   async collectFor(durationMs: number): Promise<void> {
     await delay(durationMs);
   }

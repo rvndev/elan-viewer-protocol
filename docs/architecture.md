@@ -28,9 +28,9 @@ HomeLogic originally built the binary TCP framing, UDP discovery, and challenge/
 |    Zones, sources, volume, mute, power labels, media views |
 +------------------------------------------------------------+
 |  Layer 2: Remote-UI Engine (0x4eXX opcodes)                |
-|    *924e widget tree · *954e text/icon updates             |
-|    *964e/*974e bounds · *984e alpha/state · 0000e94e taps  |
-|    0000c64e/0000eb4e/00009d4e optional asset cache         |
+|    0x4e92 widget tree · 0x4e95 text/icon updates           |
+|    0x4e96/0x4e97 bounds · 0x4e98 state · 0x4ee9 taps       |
+|    0x4ec7/0x4eeb/0x4e9d asset bundles & optional fetch     |
 +------------------------------------------------------------+
 |  Layer 1: HomeLogic Framing & Session                      |
 |    CONNECTSERVERHOST\r\n\r\n                               |
@@ -50,7 +50,7 @@ Earlier multi-room amplifiers such as the SpeakerCraft **MZC-66 / MZC-88** expos
 By contrast, the **MRA-664** does **not** expose an external RS-232 control port or a static REST/ASCII API on the network. Instead, the controller itself owns the UI state machine and renders an abstract widget tree to every connected viewer:
 
 * **Advantages:** A single viewer implementation works across arbitrary zone counts, source lists, and localization (UTF-16LE labels) without firmware-specific command tables.
-* **Trade-offs:** Object handles are **session-scoped 32-bit values**. Automation clients must resolve target controls dynamically from the live `*924e` / `*954e` tree rather than hardcoding static handle integers.
+* **Trade-offs:** Object handles are **session-scoped 32-bit values**. Automation clients must resolve target controls dynamically from the live `0x4e92` / `0x4e95` tree rather than hardcoding static handle integers.
 
 ## Observed Embedded Network Footprint
 

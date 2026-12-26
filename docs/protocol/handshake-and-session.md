@@ -17,7 +17,7 @@ sequenceDiagram
   end
   C->>S: VIEWER_REGISTER (seq=3, op=0x4e20, 60B struct [+ optional ext])
   S-->>C: VIEWER_ACK (seq=3, op=0x4e21, len=8, token+1)
-  S-->>C: Theme / font / asset cache / initial UI tree (*4e8e, *4e91, *4e92, *4e95...)
+  S-->>C: Theme / font / asset cache / initial UI tree (0x4e8e, 0x4e91, 0x4e92, 0x4e95...)
   S-->>C: READY (op=0x4e90, len=0)
 ```
 

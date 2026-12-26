@@ -52,7 +52,7 @@
 
 ---
 
-## `*924e` UI Tree Format
+## `0x4e92` UI Tree Format
 
 A `0x4e92` frame starts with a 4-byte `parent_handle (u32 LE)` followed by `count_prefix + 1` depth-first serialized widget trees.
 
@@ -72,7 +72,7 @@ Offset  Size  Type       Field
 ```
 
 Immediately following the 28-byte header:
-  1. If **`flags & 0x0004`** is set, **8 extra header extension bytes** follow immediately (observed on `0x00` containers with `flags = 0x0004` and `0x0ff4`).
+1. If **`flags & 0x0004`** is set, **8 extra header extension bytes** follow immediately (observed on `0x00` containers with `flags = 0x0004` and `0x0ff4`).
 2. Next is the type-specific payload (table below).
 3. Immediately after that are `child_count` recursively serialized child nodes.
 
@@ -97,7 +97,7 @@ Immediately following the 28-byte header:
 
 ---
 
-## `*954e` Text Label & Icon Update Format
+## `0x4e95` Text Label & Icon Update Format
 
 Each `0x4e95` frame holds `count_prefix + 1` sequential records targeting existing widget handles:
 
@@ -118,19 +118,19 @@ Each `0x4e95` frame holds `count_prefix + 1` sequential records targeting existi
 
 ## 7-Byte `label` (`0x06`) Style Tail
 
-Both `*924e` `label` nodes and `*954e` text updates terminate with a 7-byte style descriptor:
+Both `0x4e92` `label` nodes and `0x4e95` text updates terminate with a 7-byte style descriptor:
 
 ```text
 Offset  Size  Type   Field
 ------  ----  -----  --------------------------------------------------
 0       3     3×u8   RGB foreground color (e.g. #2a2a2a, #000000, #ffffff)
-3       1     u8     font_size (px scale hint; observed 57, 71, 77, 83, 157)
-4       1     u8     style_byte (alignment/weight; observed 0x11, 0x12)
+3       1     u8     font_size (px scale hint; observed 57, 59, 71, 77, 83, 151, 157)
+4       1     u8     style_byte (alignment/weight; observed 0x03, 0x11, 0x12)
 5       1     u8     effect_flag (observed 0x00, 0x01)
-6       1     u8     effect_param (observed 0x00, 0x02)
+6       1     u8     effect_param (observed 0x00, 0x01, 0x02, 0x04)
 ```
 
-All 17 distinct tails observed across a full 8.5 MB capture (`47` `*4e92` frames, `4,669` nodes, `746` labels — `656` ASCII, `90` UTF-16LE — `0` errors, `0` leftover bytes):
+Distinct tails observed in a System Configuration session (`47` `0x4e92` frames, `4,669` nodes, `746` labels — `656` ASCII, `90` UTF-16LE):
 
 | Hex | RGB | `font_size` | `style` | `effect` | Count |
 | :--- | :---: | :---: | :---: | :---: | ---: |
@@ -167,7 +167,7 @@ Each entry is `20 B`: `handle (u32 LE)` + `x, y, w, h (i32 LE)`. `0x4e97` repeat
 ### `0x4e98` `STATE_ANIMATION` (batched via `count_prefix`)
 
 Each entry is `16 B`: `handle (u32 LE)` + `mode (u32 LE)` + `value (u32 LE)` + `duration_ms (u32 LE)`.
-All `58/58` frames in the full capture matched `len == (flags + 1) * 16`:
+Observed frames (`58/58`) matched `len == (flags + 1) * 16`:
 * `mode = 1`: alpha fade (`value = 0..255`, `duration_ms = 0 / 250 / 300 / 500`)
 * `mode = 2`: state transition (`value = 0 / 1`, `duration_ms = 250`)
 * `mode = 4`: enable / show / hide (`value = 0 / 1`, `duration_ms = 1 / 500`)

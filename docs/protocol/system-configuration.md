@@ -1,6 +1,6 @@
 # System Configuration Wizard (Observed Structure)
 
-The controller's `System Configuration` mode uses **no separate config-read/write opcodes** — every form, dropdown, checkbox, stepper, and modal is rendered over TCP `2198` using the exact same `*4e92` / `*4e95` remote-UI tree and `0x4ee9` touch events.
+The controller's `System Configuration` mode uses **no separate config-read/write opcodes** — every form, dropdown, checkbox, stepper, and modal is rendered over TCP `2198` using the exact same `0x4e92` / `0x4e95` remote-UI tree and `0x4ee9` touch events.
 
 > All values, identifiers, and addresses below are generic/sanitized placeholders. No PINs or credentials are stored in this repository.
 
@@ -34,9 +34,9 @@ A `scroll_grid` menu lists 7 configuration entries (`bg_button` rows):
 7. **`Configure Keypads`**
    * *Keypad Configuration:* `scroll_grid` of accordion `KP7` and `TP4` cards (expanding one auto-collapses the previous), each with `Zone` picker, **4 source slots**, **4 favorite slots**, and `Remove` (source/favorite slots disabled when `Zone` is `< NONE >`)
 
-## New Control Types Encountered
+## Additional Control Types Observed
 
-The Home/Media Play Queue overlay and `Select Other Zones` modal introduced 4 additional `*4e92` control types, all now supported in [ui-tree.ts](../../src/ui-tree.ts):
+The Home/Media Play Queue overlay and `Select Other Zones` modal use four additional `0x4e92` control types supported in [ui-tree.ts](../../src/ui-tree.ts):
 
 * `0x09` (`queue_panel`): `9 B` body (wraps `0x03` slot child)
 * `0x0c` (`icon_trio`): `12 B` body (`3 × u32 LE` icon IDs)

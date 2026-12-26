@@ -36,6 +36,7 @@ npm run typecheck
 npm run build
 npm test
 python3 -m py_compile tools/probe.py
+luac -p tools/elan_viewer.lua
 ```
 
 Keep runtime dependencies at zero (`src/` uses only Web standards and `node:net` / `node:dgram`).

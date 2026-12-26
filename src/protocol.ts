@@ -408,13 +408,13 @@ export interface LabelStyle {
   r: number;
   g: number;
   b: number;
-  /** Font size / scale hint (observed: 57, 71, 77, 83, 157 at 2940x1872). */
+  /** Font size / scale hint (observed: 57, 59, 71, 77, 83, 151, 157 at 2940x1872). */
   fontSize: number;
-  /** Alignment / weight / style byte (observed: 0x11, 0x12). */
+  /** Alignment / weight / style byte (observed: 0x03, 0x11, 0x12). */
   styleByte: number;
   /** Effect/shadow toggle or flag (observed: 0x00, 0x01). */
   effectFlag: number;
-  /** Effect parameter (observed: 0x00, 0x02). */
+  /** Effect parameter (observed: 0x00, 0x01, 0x02, 0x04). */
   effectParam: number;
   raw: Uint8Array;
 }
@@ -442,7 +442,7 @@ export interface AttachChildEntry {
 }
 
 /**
- * Parses a *934e (0x4e93) ATTACH_CHILD frame payload.
+ * Parses a 0x4e93 (ATTACH_CHILD) frame payload.
  * Entry count is `countPrefix + 1`; each entry is 8 bytes (parent_h, child_h).
  */
 export function parseAttachChildPayload(
@@ -470,7 +470,7 @@ export interface BoundsUpdateEntry {
 }
 
 /**
- * Parses a *964e (0x4e96) or *974e (0x4e97) bounds/scroll update payload.
+ * Parses a 0x4e96 (BOUNDS_UPDATE) or 0x4e97 (BATCH_BOUNDS_UPDATE) payload.
  * Each entry is 20 bytes: handle (u32 LE) + x, y, w, h (i32 LE).
  * Note: -1 (0xffffffff) indicates an unchanged/auto dimension.
  */
@@ -553,7 +553,7 @@ export interface StateAnimationEntry {
 }
 
 /**
- * Parses a *984e (0x4e98) fade / visibility / state animation payload.
+ * Parses a 0x4e98 (STATE_ANIMATION) fade / visibility / state animation payload.
  * Each entry is 16 bytes: handle, mode, value, duration_ms (u32 LE).
  */
 export function parseStateAnimationPayload(
@@ -690,7 +690,7 @@ export interface SizingBatchEntry {
 }
 
 /**
- * Parses a *a84e (0x4ea8) BATCH_SIZING payload (20 bytes per entry).
+ * Parses a 0x4ea8 (BATCH_SIZING) payload (20 bytes per entry).
  */
 export function parseSizingBatchPayload(
   payload: Uint8Array,

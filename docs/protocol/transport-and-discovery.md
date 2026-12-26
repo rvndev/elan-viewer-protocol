@@ -59,7 +59,7 @@ After the single 21-byte ASCII greeting (`CONNECTSERVERHOST\r\n\r\n`), **every**
 
 * **Bytes `0..1` (`u16 LE`):**
   * During the HomeLogic handshake (`0x000e`–`0x001c`, `0x0010`–`0x0011`, `0x4e20`–`0x4e21`): **sequence / step ID** (e.g. `1`, `2`, `3`).
-  * During batched UI updates (`*924e`, `*934e`, `*954e`, `*974e`, `*984e`, `*a84e`): **`count_prefix`**, where `item_count = count_prefix + 1`.
+  * During batched UI updates (`0x4e92`, `0x4e93`, `0x4e95`, `0x4e97`, `0x4e98`, `0x4ea8`): **`count_prefix`**, where `item_count = count_prefix + 1`.
   * For single unbatched UI messages: `0x0000`.
 * **Bytes `2..3` (`u16 LE`):** `base_opcode` (e.g. `0x4e92` appears on the wire as `92 4e`).
 * **Bytes `4..7` (`u32 LE`):** Exact byte length of `payload` (may be `0`).
